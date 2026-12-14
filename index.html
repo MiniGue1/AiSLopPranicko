@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvíz na vánoční přání</title>
+<meta name="claude:search" content="Český kvíz, který podle sedmi odpovědí složí vánoční přání. Člověk vybere, komu píše, styl, co chce přát a za co děkuje, hotový text upraví, zkopíruje nebo z něj vytvoří obrázkovou pohlednici k uložení. Text jde poslat přes WhatsApp, Telegram nebo Gmail. Schválně přeplácaný moderní vzhled jako nástěnka plná teorií: kyselá žlutozelená, slova jako z výstřižků, červené nitky a stromeček, na který s každou odpovědí přibude oko sledující kurzor. Generátor vánočních přání, vánoční pohlednice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Caveat+Brush&family=Space+Mono:wght@700&family=Unbounded:wght@900&display=swap">
+<style>
+:root{color-scheme:light;--acid:#d4ff1a;--wall:#b3dd00;--red:#ff1f3d;--blue:#2b1fff;--wide:Unbounded,"Arial Black",sans-serif;--hand:"Caveat Brush","Comic Sans MS",cursive;--mono:"Space Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--acid);color:#000;font:500 16px/1.45 Archivo,Arial,sans-serif;overflow-x:clip;position:relative;min-height:100vh}
+#wall{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;color:var(--wall)}
+#wall span{position:absolute;white-space:nowrap;line-height:1}
+header{padding:20px max(3vw,14px) 12px}
+h1{font:900 clamp(26px,7.6vw,108px)/.95 var(--wide);letter-spacing:-.05em;margin:0;text-shadow:.045em .03em 0 var(--red),-.04em -.02em 0 var(--blue);color:#000;transform:rotate(-1.2deg);transform-origin:0 100%}
+#strip{background:#000;color:#fff;font:700 15px/1.3 var(--mono);padding:8px max(3vw,14px);display:flex;flex-wrap:wrap;gap:2px 28px;justify-content:space-between}
+#left{color:var(--acid)}
+#tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font:900 15px/1 var(--wide);padding:9px 0;border-bottom:3px solid #000}
+#tick i{display:inline-block;font-style:normal;animation:run 40s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start;padding:36px max(3vw,16px) 64px;max-width:1360px;margin:auto}
+#stage{position:sticky;top:28px;transform:rotate(-2.2deg);border:4px solid #000;background:var(--blue);box-shadow:10px 10px 0 #000}
+#stage svg{display:block;width:100%;height:min(62vh,540px)}
+.cap{position:absolute;z-index:1;left:-12px;top:-16px;margin:0;background:#fff;border:3px solid #000;font:700 14px/1 var(--mono);padding:7px 10px;transform:rotate(-3deg)}
+#card{position:relative;background:#fff;border:4px solid #000;box-shadow:12px 12px 0 var(--red);padding:clamp(18px,3vw,34px);transform:rotate(.5deg)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 20px;font:700 15px/1.2 var(--mono)}
+.bar b{border:3px solid var(--red);border-radius:50% 46% 52% 44%/60% 50% 58% 48%;padding:7px 14px;transform:rotate(-2deg)}
+.bar i{font:400 25px/1 var(--hand);color:var(--red);transform:rotate(-2deg)}
+h2{font:900 clamp(25px,4.1vw,46px)/1.28 var(--wide);letter-spacing:-.04em;margin:0 0 22px;outline:0;overflow-wrap:break-word}
+h2 span{display:inline-block;padding:0 .14em;max-width:100%}
+.r0{transform:rotate(-2deg)}
+.r1{background:#000;color:var(--acid);transform:rotate(1.6deg)}
+.r2{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.16em;line-height:1.1;background:var(--acid);transform:rotate(-1.5deg)}
+.r3{background:var(--red);color:#fff;transform:rotate(2.2deg)}
+.r4{font-family:var(--hand);font-weight:400;font-size:1.35em;line-height:1;color:var(--blue);letter-spacing:0;transform:rotate(-4deg)}
+p{margin:0 0 12px}
+button{font:800 17px/1.25 Archivo,Arial,sans-serif;color:#000;min-height:48px;border:3px solid #000;background:#fff;border-radius:0;padding:10px 14px;cursor:pointer;text-align:left;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:7px 7px 0 var(--red)}
+button:active{transform:translate(4px,4px);box-shadow:none}
+button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:is(button,input,a,#text):focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+button.go{background:var(--red);color:#000;font:900 16px/1.2 var(--wide);letter-spacing:-.03em}
+button.quiet{border-color:transparent;box-shadow:none;background:none;text-decoration:underline wavy var(--red) 2px;text-underline-offset:5px;padding-inline:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.opts button:nth-child(4n+1){rotate:-1.3deg}
+.opts button:nth-child(4n+2){rotate:1deg;background:var(--acid)}
+.opts button:nth-child(4n+3){rotate:.8deg;background:#000;color:#fff;box-shadow:4px 4px 0 var(--blue)}
+.opts button:nth-child(4n+4){rotate:-.9deg;font-family:var(--mono);font-size:16px}
+.opts button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--red)}
+.opts button[aria-pressed=true]::after{content:" ✕";color:var(--acid)}
+.opts button:last-child:nth-child(odd){grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.nav:empty{display:none}
+label,.lab{display:block;font:700 15px/1.3 var(--mono);margin:0 0 8px}
+input{width:100%;min-height:52px;font:600 18px Archivo,Arial,sans-serif;color:#000;background:#fff;border:3px solid #000;border-radius:0;padding:8px 12px;margin-bottom:14px}
+#pic{margin-bottom:24px;border:4px solid #000;transform:rotate(-1.4deg);box-shadow:8px 8px 0 var(--acid)}
+#pic svg{display:block;width:100%;height:clamp(140px,24vh,210px)}
+#text{white-space:pre-line;font:600 18px/1.65 Archivo,Arial,sans-serif;padding:4px;margin:0 -4px 8px;overflow-wrap:break-word}
+.m0{background:var(--acid);padding:0 .15em}.m1{background:var(--blue);color:#fff;padding:0 .2em}.m2{color:#d4001f;text-decoration:underline wavy 2px;text-underline-offset:4px}.m3{background:#000;color:#fff;padding:0 .2em;font-family:var(--mono)}
+#sign{font:400 46px/1 var(--hand);color:#d4001f;text-align:right;margin:0 8px 22px 0;transform:rotate(-3deg);overflow-wrap:anywhere}
+#pc{margin-top:24px}
+#sh{margin-top:20px;padding:16px;border:3px dashed var(--red);transform:rotate(-.6deg)}
+#sh a{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border:3px solid #000;background:var(--acid);color:#000;font-weight:800;font-size:17px;text-decoration:none;box-shadow:4px 4px 0 #000}
+#sh a:nth-child(2){background:var(--blue);color:#fff;rotate:1.5deg}#sh a:nth-child(3){background:#fff;rotate:-1.2deg}
+#sh a:hover{box-shadow:7px 7px 0 var(--red)}
+#share{background:var(--acid)}
+#pcimg{display:block;width:100%;max-width:400px;height:auto;margin:0 0 18px;border:3px solid #000}
+.hint{font-size:14px;color:#333;margin:12px 0 0}
+.orn{transform-box:fill-box;transform-origin:50% 50%;animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(1,0)}70%{transform:scale(1.2)}100%{transform:none}}
+.fl{animation:fall 9s linear infinite}
+@keyframes fall{from{transform:translateY(-90px)}to{transform:translateY(420px)}}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:30px}#stage{position:relative;top:0;box-shadow:6px 6px 0 #000}#stage svg{height:215px}#card{box-shadow:7px 7px 0 var(--red);margin-right:4px}.opts{gap:12px}.opts button{font-size:16px;padding:9px 10px}.opts button:nth-child(4n+4){font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="wall" aria-hidden="true"></div>
+<header><h1>Vánoční přání</h1></header>
+<div id="strip"><span id="today"></span><b id="left"></b></div>
+<div id="tick" aria-hidden="true"><i></i></div>
+<main>
+<div id="stage"><p class="cap">ozdoby tě vidí</p><svg viewBox="0 0 400 470" role="img" aria-label="Vánoční stromeček, na který s každou odpovědí přibude ozdoba">
+<g id="flakes" fill="#fff"></g>
+<path d="M-2000 400Q-900 330-300 385T260 375T900 390T2600 350V20000H-2000Z" fill="#c9e3cf"/>
+<g><path d="M-92 375v-58h84v58z" fill="#ff1f3d"/><path d="M-30 375v-58h22v58z" fill="#900"/><path d="M-106 322l56-48 56 48q-12 8-22 0t-22 0-24 0-22 0-22 0z" fill="#fff"/><path d="M-76 333h22v22h-22z" fill="#ffd9a8"/><path d="M-65 333v22M-76 344h22" stroke="#900" stroke-width="2"/><path d="M-28 290v-26h12v36z" fill="#900"/><path d="M-31 260h18v7h-18z" fill="#fff"/></g>
+<path d="M-2000 440Q-700 380-100 425T420 415T1200 430T2600 400V20000H-2000Z" fill="#fff"/>
+<ellipse cx="225" cy="436" rx="130" ry="13" fill="#b9d3bf"/>
+<path d="M182 385h36v50q-18 8-36 0z" fill="#5c2a22"/><path d="M204 385h14v50q-7 4-14 4z" fill="#421a18"/>
+<g id="fir"></g>
+<path id="star" d="M200 8l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#8f87ff"/>
+<g id="lines" stroke="#ff1f3d" stroke-width="3.5" fill="none"></g><g id="orns"></g>
+</svg></div>
+<section id="card">
+<div id="pic" hidden></div>
+<div>
+<div id="quiz"><p id="count" class="bar"></p><h2 id="q" tabindex="-1"></h2><div id="body"></div><div class="nav" id="nav"></div></div>
+<div id="res" hidden>
+<p class="bar"><b>7 ze 7</b><i>tohle není náhoda</i></p><h2 id="done" tabindex="-1">Přání je hotové</h2>
+<div id="text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text přání, můžeš ho upravit"></div>
+<div id="sign"></div>
+<div class="row"><button class="go" id="mk">Vytvořit pohlednici</button><button id="share" aria-expanded="false" aria-controls="sh">Sdílet</button><button id="copy">Zkopírovat text</button><button id="alt">Jiný začátek</button></div>
+<p class="hint" id="msg" role="status">Do textu můžeš kliknout a přepsat ho po svém.</p>
+<div id="sh" hidden><p class="lab">Kam s tím?</p><div class="row"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="tg" target="_blank" rel="noopener">Telegram</a><a id="gm" target="_blank" rel="noopener">Gmail</a></div><p class="hint" id="shmsg"></p></div>
+<div id="pc" hidden><img id="pcimg" alt="Náhled pohlednice s obrázkem a textem přání"><div class="row"><button class="go" id="save" hidden>Uložit obrázek</button></div><p class="hint" id="pcmsg" role="status"></p></div>
+<p class="lab" style="margin-top:20px">Změnit styl</p><div class="row" id="tones"></div>
+<p class="hint">Nový styl nebo začátek přepíše tvoje úpravy textu.</p>
+<div class="nav"><button class="quiet" id="back">Upravit odpovědi</button><button class="quiet" id="again">Začít znovu</button></div>
+</div></div></section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TONES=[['klasik','Klasicky'],['dojem','Dojemně'],['vtip','Vtipně'],['vers','Ve verších']];
+const Q=[
+ {k:'who',q:'Komu přání píšeš?',o:[['rodice','Mamce nebo tátovi'],['prarodice','Babičce nebo dědovi'],['laska','Své lásce'],['kamarad','Kamarádům'],['rodina','Celé rodině'],['prace','Do práce'],['ucitel','Učitelům']]},
+ {k:'hi',q:'Jak přání začne?'},
+ {k:'tone',q:'Jak má přání znít?',o:TONES},
+ {k:'xmas',q:'Bez čeho by to nebyly Vánoce?',o:[['cukrovi','Cukroví'],['pohadky','Pohádky'],['strom','Stromeček'],['snih','Sníh a procházka'],['kapr','Kapr a salát'],['koledy','Koledy']]},
+ {k:'wish',q:'Co chceš do nového roku přát?',multi:1,o:[['zdravi','Zdraví'],['klid','Klid'],['laska','Lásku'],['smich','Smích'],['uspech','Úspěch'],['dobro','Dobrodružství']]},
+ {k:'thx',q:'Za co chceš poděkovat?',o:[['opora','Za oporu'],['smich','Za společný smích'],['pomoc','Za pomoc'],['cas','Za společný čas'],['nic','Tentokrát za nic']]},
+ {k:'sig',q:'Kdo se pod přání podepíše?'}];
+// návrhy oslovení: [text, forma]; t = tykání, v = více lidí, V = vykání
+const HI={rodice:[['Milá maminko','t'],['Milý tatínku','t'],['Milí rodiče','v']],prarodice:[['Milá babičko','t'],['Milý dědečku','t'],['Milí prarodiče','v']],laska:[['Lásko moje','t'],['Miláčku','t']],kamarad:[['Milá kamarádko','t'],['Milý kamaráde','t'],['Milí přátelé','v']],rodina:[['Milá rodino','v'],['Moji milí','v']],prace:[['Milí kolegové','v'],['Vážená paní ředitelko','V'],['Vážený pane řediteli','V']],ucitel:[['Vážená paní učitelko','V'],['Vážený pane učiteli','V']]};
+const FORMS=[['t','Tykám'],['v','Píšu více lidem'],['V','Vykám']];
+// [tvar pro ty|tvar pro vy]
+const OPEN={
+ klasik:['přeji [ti|vám] krásné Vánoce plné klidu a pohody.','k letošním Vánocům [ti|vám] posílám srdečný pozdrav a přání krásných svátků.'],
+ dojem:['než se rozsvítí stromeček, chci [ti|vám] říct něco, na co během roku často nezbývá čas: moc pro mě [znamenáš|znamenáte].','Vánoce jsou pro mě hlavně o lidech. A [ty mezi ty nejdůležitější patříš|vy mezi ty nejdůležitější patříte].'],
+ vtip:['Vánoce zase přišly úplně nečekaně, přestože jsou každý rok ve stejný den.','tímto oficiálně zahajuji období, kdy je pět druhů cukroví plnohodnotná snídaně.'],
+ vers:['Tiše padá bílý sníh,\nhvězda v okně svítí,\nať je doma slyšet smích\na srdce ho cítí.','Zvonek cinká, svíčka plane,\nvenku mráz už maluje,\nať se jenom dobré stane\na ať radost panuje.']};
+// trojice: vážně, vtipně, ve verších
+const XMAS={
+ cukrovi:['Ať cukroví voní celým domem a vydrží aspoň do Štědrého dne.','Ať linecké nezmizí dřív, než ho [stihneš|stihnete] schovat.','Ať je plná mísa cukroví\na domov vůní promluví.'],
+ pohadky:['Ať [najdeš|najdete] čas na deku, čaj a všechny oblíbené pohádky.','Ať [ti|vám] nikdo nepřepne Popelku, ani když ji [umíš|umíte] nazpaměť.','Čaj a deka, pohádka,\nať je zima přesladká.'],
+ strom:['Ať se u rozsvíceného stromečku sejdou všichni, na kterých [ti|vám] záleží.','Ať stromeček stojí rovně, nebo aspoň dost rovně na fotku.','Ať stromeček v koutě září\na úsměv je v každé tváři.'],
+ snih:['Ať napadne sníh a zbude čas na dlouhou procházku, po které čaj chutná nejlíp.','Ať napadne sníh. Ideálně všude kromě chodníku, který [máš|máte] odhazovat.','Procházka ať bílou strání\nvšechny starosti zahání.'],
+ kapr:['Ať se štědrovečerní večeře povede a nikdo u stolu nechybí.','Ať je kapr bez kostí a salátu tolik, aby zbyl i na Silvestra.','Voní kapr, voní stůl,\nať z něj nezbyde ani půl.'],
+ koledy:['Ať doma zní koledy a přidá se každý, i ten, kdo zpívat neumí.','Ať koledy zní falešně, ale nahlas. Tak to má být.','Ať koleda tiše zní,\nať je večer sváteční.']};
+const WISH={
+ zdravi:['pevné zdraví','zdraví jako řípa','Pevné zdraví, síly dost,\nke stolu vždy milý host.'],
+ klid:['klid a čas jen pro sebe','klid, který nepřeruší ani skupinový chat','Klidné ráno, klidný den,\nať se splní každý sen.'],
+ laska:['spoustu lásky','lásku větší než hora nádobí po Štědrém večeru','Lásku, která v zimě hřeje,\nať se na [tě|vás] štěstí směje.'],
+ smich:['hodně důvodů ke smíchu','smích, až z něj bude bolet břicho','Smíchu tolik, co je hvězd,\nna každé z těch nových cest.'],
+ uspech:['úspěch ve všem, do čeho se [pustíš|pustíte]','úspěch bez jediné zbytečné porady','Ať se daří každý plán,\nsvět ať je [ti|vám] dokořán.'],
+ dobro:['odvahu na nová dobrodružství','dobrodružství, ze kterých budou historky, a ne pokuty','Batoh, mapu, nový cíl,\nna cestu vždy dostatek sil.']};
+const THX={
+ opora:['Děkuji, že se na [tebe|vás] můžu vždycky spolehnout.','Děkuji, že to se mnou pořád [vydržíš|vydržíte]. Medaile je na cestě.','Za oporu velký dík,\nnení to jen pouhý zvyk.'],
+ smich:['Děkuji za všechen společný smích.','Děkuji za všechny letošní vtipy. I za ty, které nevyšly.','Dík za každý společný smích,\nza těch pár dní nádherných.'],
+ pomoc:['Děkuji za každou pomoc i trpělivost.','Děkuji za pomoc. Příští rok si návod slibuji přečíst předem.','Za pomoc i dobrou radu\ndám [ti|vám] díky na hromadu.'],
+ cas:['Děkuji za každou společnou chvíli.','Děkuji za společný čas. Příští rok ho chci zase, klidně s ještě větším množstvím jídla.','Za společné dny i chvíle\ndík, vždy s [tebou|vámi] bylo mile.']};
+const WHO={
+ rodice:['Díky [tobě|vám] vím, co znamená domov.','A ano, jím dost. Slibuji.'],
+ prarodice:['U [tebe|vás] mají Vánoce vždycky to nejhezčí kouzlo.','A ne, opravdu už si nepřidám. No dobře, jednou.'],
+ laska:['S [tebou|vámi] mají i obyčejné dny sváteční světlo.','Nejlepší dárek už mám. Ale balíček taky neodmítnu.'],
+ kamarad:['Přátelství s [tebou|vámi] patří k tomu nejlepšímu, co mám.','Dárek bude malý, zato kamarádství je v plné velikosti.'],
+ rodina:['Rodina je to nejcennější, co mám.','A kdo sní poslední rohlíček, myje nádobí.'],
+ prace:['Spolupráce s [tebou|vámi] mě těší a vážím si jí.','Na e-maily se odpovídá zase až v lednu.'],
+ ucitel:['[Tvoje|Vaše] práce má smysl a je to vidět.','A přes svátky prosím nic [neopravuj|neopravujte].']};
+const END={klasik:'Krásné Vánoce a šťastný nový rok!',dojem:'[Opatruj|Opatrujte] se a krásné Vánoce.',vtip:'Veselé Vánoce! A [pamatuj|pamatujte], kalorie se počítají až od ledna.',vers:'Krásné svátky, šťastný rok,\nať [máš|máte] lehký každý krok.'};
+
+const fresh=()=>({i:0,alt:0,a:{wish:[],hi:'',sig:'',form:''},text:null});
+let S=fresh();
+
+function compose(a,alt){
+ const n=a.tone==='vers'?2:a.tone==='vtip'?1:0;
+ const f=s=>{s=s.replace(/\[([^|\]]*)\|([^\]]*)\]/g,(m,t,v)=>a.form==='t'?t:v);
+  return a.form==='V'?s.replace(/(^|\s)v(?=ám|ás|aš|y(?:\s|$))/g,'$1V'):s};
+ const hi=(a.hi.trim()||'Krásný den').replace(/[,.!]+$/,'')+',';
+ const thx=a.thx==='nic'?'':THX[a.thx][n];
+ const w=a.wish.map(x=>WISH[x][n]);
+ const parts=n===2?[OPEN.vers[alt],[XMAS[a.xmas][2],...w].join('\n'),[thx,END.vers].filter(Boolean).join('\n')]
+  :[OPEN[a.tone][alt]+' '+XMAS[a.xmas][n],'Do nového roku [ti|vám] přeji '+w.join(', a k tomu ')+'.',[thx,WHO[a.who][n]].filter(Boolean).join(' '),END[a.tone]];
+ return hi+'\n\n'+parts.map(f).join('\n\n');
+}
+
+const btn=(o,on)=>o.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');
+const REM=['každé přání má svůj cíl','oslovení prozradí všechno','tón hlasu není náhoda','kapr. salát. kapr. VIDÍŠ TO?','dvě přání. proč zrovna dvě?','všechno souvisí se vším','podpis = důkaz'];
+const cut=(el,t,k)=>{el.textContent='';t.split(' ').forEach((w,i)=>{const e=document.createElement('span');e.className='r'+(i*2+k)%5;e.textContent=w;if(i)el.append(' ');el.append(e)})};
+// podezřelá slova: vždy stejná na stránce i na pohlednici, -1 = obyčejné
+const mark=w=>{if(w.replace(/[.,!?:]/g,'').length<4)return -1;let h=7;for(const c of w)h=(h*31+c.codePointAt(0))%9973;h%=11;return h<4?h:-1};
+const answered=k=>k==='wish'?S.a.wish.length:k==='hi'||k==='sig'?S.i>Q.findIndex(q=>q.k===k):S.a[k];
+
+function tree(){
+ const P=[[200,132],[158,196],[243,206],[135,290],[205,280],[268,298],[200,366]],C=['#ff1f3d','#2b1fff','#0a9a55'];
+ const done=Q.map(q=>!!answered(q.k));
+ P.forEach(([x,y],i)=>{
+  const old=$('o'+i);
+  if(!done[i]){old?.remove();return}
+  if(old)return;
+  $('orns').insertAdjacentHTML('beforeend',`<g class="orn" id="o${i}"><path d="M${x-27} ${y+20}q27-34 54 0q-27 34-54 0z" fill="#fff" stroke="#000" stroke-width="3.5"/><g class="pup"><circle cx="${x}" cy="${y+20}" r="10" fill="${C[i%3]}"/><circle cx="${x}" cy="${y+20}" r="5"/><circle cx="${x-3}" cy="${y+16}" r="2.2" fill="#fff"/></g></g>`);
+ });
+ const on=P.filter((_,i)=>done[i]);$('lines').innerHTML=on.length>1?`<path d="M${on.map(([x,y])=>x+' '+(y+20)).join('L')}${S.i>=Q.length?'L200 40':''}"/>`:'';
+ $('star').setAttribute('fill',S.i>=Q.length?'#ffe600':'#8f87ff');
+}
+
+const base=(sky,inner)=>`<svg viewBox="0 0 480 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${sky}" d="M-400-100h1300v400H-400z"/>${inner}<g transform="translate(428 34)" stroke="#000" stroke-width="3" stroke-linejoin="round"><path d="M0-30L34 26H-34z" fill="#d4ff1a"/><path d="M-17 9q17-19 34 0q-17 19-34 0z" fill="#fff"/><circle cy="9" r="4.5"/></g></svg>`;
+const starp=(x,y,r)=>Array.from({length:10},(_,i)=>{const q=i%2?r*.55:r,t=-Math.PI/2+i*Math.PI/5;return (x+q*Math.cos(t)).toFixed(1)+','+(y+q*Math.sin(t)).toFixed(1)}).join(' ');
+const ground='<path d="M-400 132Q60 100 240 126T900 118V300H-400z" fill="#fff"/>';
+const fir=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5-8h10V8H-5z" fill="#421a18"/><path d="M0-96L26-58H14L36-30H20L44-4H-44L-20-30H-36L-14-58H-26z" fill="#0a7a45"/><path d="M0-96L26-58H14L36-30H20L44-4H8z" fill="#00472a"/></g>`;
+const PIC={
+ cukrovi:()=>base('#0a7a45','<ellipse cx="240" cy="150" rx="215" ry="50" fill="#00472a"/><ellipse cx="240" cy="138" rx="205" ry="48" fill="#fff"/><ellipse cx="240" cy="134" rx="168" ry="34" fill="#e5f3e8"/>'+[[165,98,44],[245,84,50],[325,100,44]].map(([x,y,r])=>`<polygon points="${starp(x+3,y+6,r)}" fill="#a8683f" stroke="#a8683f" stroke-width="8" stroke-linejoin="round"/><polygon points="${starp(x,y,r)}" fill="#efc08a" stroke="#efc08a" stroke-width="8" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="13" fill="#ff1f3d"/><circle cx="${x-4}" cy="${y-4}" r="3.5" fill="#ffe600"/>`).join('')),
+ pohadky:()=>base('#2b1fff','<circle cx="345" cy="46" r="24" fill="#fff0d6"/>'+ground+'<g fill="#ffe600"><path d="M170 60h26v66h-26zM284 60h26v66h-26zM196 84h88v42h-88zM224 44h32v42h-32z"/></g><g fill="#e0b800"><path d="M186 60h10v66h-10zM300 60h10v66h-10zM246 44h10v40h-10z"/></g><path d="M164 60l19-36 19 36zM278 60l19-36 19 36zM218 44l22-38 22 38z" fill="#0a7a45"/><path d="M228 126v-18a12 12 0 0 1 24 0v18z" fill="#2b1fff"/><path d="M178 76h8v12h-8zM292 76h8v12h-8zM236 56h8v12h-8z" fill="#fff0d6"/>'+fir(120,138,.6)+fir(365,138,.7)),
+ strom:()=>base('#ff1f3d',ground+fir(130,136,.75)+fir(350,136,.8)+fir(240,142,1.2)+'<polygon points="'+starp(240,24,14)+'" fill="#ffe600"/><g fill="#ffe600"><circle cx="230" cy="72" r="6"/><circle cx="256" cy="94" r="6"/><circle cx="222" cy="106" r="6"/><circle cx="244" cy="126" r="6"/></g><path d="M282 118h34v26h-34z" fill="#2b1fff"/><path d="M295 118h8v26h-8z" fill="#fff0d6"/>'),
+ snih:()=>base('#2b1fff','<path d="M-400 120L90 60l90 34 110-54 110 50 500-20v130H-400z" fill="#8f87ff"/>'+ground+fir(90,134,.7)+fir(400,132,.8)+'<ellipse cx="262" cy="147" rx="46" ry="6" fill="#b9d3bf"/><circle cx="245" cy="122" r="26" fill="#e5f3e8"/><circle cx="245" cy="84" r="19" fill="#e5f3e8"/><circle cx="245" cy="55" r="14" fill="#fff"/><path d="M230 44h30v-5h-6V22h-18v17h-6z" fill="#3a0d15"/><path d="M245 56l20 4-20 3z" fill="#e8702a"/><circle cx="240" cy="52" r="2"/><circle cx="250" cy="52" r="2"/><path d="M231 68q14 8 28 0l2 7q-7 4-9 4l3 16h-8l-3-15q-8 0-14-5z" fill="#ff1f3d"/><g fill="#fff"><circle cx="150" cy="40" r="4"/><circle cx="190" cy="80" r="3"/><circle cx="310" cy="36" r="4"/><circle cx="340" cy="80" r="3"/></g>'),
+ kapr:()=>base('#0a7a45','<ellipse cx="240" cy="94" rx="190" ry="60" fill="#00472a"/><ellipse cx="240" cy="86" rx="190" ry="60" fill="#fff"/><ellipse cx="240" cy="86" rx="158" ry="44" fill="#e5f3e8"/><path d="M118 88q60-52 170-22l56-24q-10 42 4 80l-58-20q-110 32-172-14z" fill="#c98345"/><path d="M118 88q100 22 226 0q-4 18 4 34l-58-20q-110 32-172-14z" fill="#9a5a30"/><path d="M190 62q24-26 64-6z" fill="#9a5a30"/><circle cx="146" cy="82" r="5" fill="#fff"/><circle cx="146" cy="82" r="2.5"/><path d="M170 70q12 18 0 36" fill="none" stroke="#7a4022" stroke-width="3"/><g fill="none" stroke="#f0bf86" stroke-width="2.5"><path d="M196 72q10 8 0 16M220 70q10 8 0 16M244 72q10 8 0 16M268 76q10 8 0 14"/></g><circle cx="362" cy="72" r="17" fill="#ffd84a"/><circle cx="362" cy="72" r="12" fill="#fff0a8"/>'),
+ koledy:()=>base('#ff1f3d','<path d="M-400 14Q60 50 240 22T900 20" fill="none" stroke="#0a7a45" stroke-width="16"/>'+[[200,-12],[280,12]].map(([x,r])=>`<g transform="rotate(${-r} ${x} 30)"><circle cx="${x}" cy="126" r="10" fill="#2b1fff"/><path d="M${x-44} 120q12-14 12-46a32 34 0 0 1 64 0q0 32 12 46z" fill="#f6c98d"/><path d="M${x+6} 40a32 34 0 0 1 26 34q0 32 12 46h-30q8-40-8-80z" fill="#d1945a"/><path d="M${x-48} 116h96v9h-96z" fill="#ffe3bd"/></g>`).join('')+'<path d="M240 34q-50-34-54 0t54 0q50-34 54 0t-54 0z" fill="#fff"/><circle cx="240" cy="33" r="9" fill="#ffe600"/><g fill="#fff"><path d="M96 66v40h4V76l24-6v28h4V58z"/><ellipse cx="92" cy="107" rx="9" ry="6"/><ellipse cx="120" cy="99" rx="9" ry="6"/><path d="M376 60v40h4V60z"/><ellipse cx="372" cy="101" rx="9" ry="6"/></g>')};
+
+// Pohlednice: obrázek + text na canvas, výstup PNG. Vše zůstává v prohlížeči.
+const BYHAND='Podrž na obrázku prst, nebo na něj klikni pravým tlačítkem, a ulož ho.';
+let dl=null,card=null,run=0;
+const cardText=()=>$('text').innerText.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+function dropCard(){run++;$('msg').textContent='Do textu můžeš kliknout a přepsat ho po svém.';card=null;$('pc').hidden=true;$('pcimg').removeAttribute('src');$('mk').disabled=false}
+// Sdílení: odkazy s předvyplněným textem; nic se neodešle, dokud na ně člověk neklikne
+function links(){
+ const t=cardText()+(S.a.sig.trim()?'\n\n'+S.a.sig.trim():''),e=encodeURIComponent(t.toWellFormed?.()??t),long=e.length>6000;
+ const L={wa:'https://wa.me/?text='+e,tg:'https://t.me/share/url?url='+e,gm:'https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent('Veselé Vánoce!')+'&body='+e};
+ for(const k in L){$(k).hidden=long;$(k).href=L[k]}
+ $('shmsg').textContent=long?'Text je na odkaz moc dlouhý. Zkopíruj ho tlačítkem Zkopírovat text.':'Otevře se zpráva s textem přání, příjemce vybereš tam. Pohlednici nejdřív ulož a pak ji ke zprávě přilož.';
+}
+function showSave(){$('save').hidden=!dl;$('pcmsg').textContent=dl?'':BYHAND}
+function wrap(g,text,w){
+ const out=[];let k=0;
+ for(const par of text.split('\n')){
+  if(!par.trim()){out.push({t:''});k++;continue}
+  let line='';
+  for(const word of par.trim().split(/\s+/)){
+   const t=line?line+' '+word:word;
+   if(g.measureText(t).width<=w){line=t;continue}
+   if(line)out.push({t:line,k,full:1});
+   line='';
+   for(const ch of word){if(line&&g.measureText(line+ch).width>w){out.push({t:line,k});line=''}line+=ch}
+  }
+  out.push({t:line,k});
+ }
+ return out;
+}
+const WALL=['VŠECHNO SOUVISÍ','KAPR VÍ','PROČ ZROVNA 24?','KDO SNĚDL CUKROVÍ','JEŽÍŠEK = ???','ONI TO BALÍ V NOCI','SLEDUJ PURPURU','ROHLÍČKY MIZÍ','7 OTÁZEK. 7 OZDOB.','ZVONEK ZVONIL SÁM'];
+const HEAD=236,PIC_H=437,SIGN='400 100px "Caveat Brush",cursive',BODY='Archivo,Arial,sans-serif',WIDE='Unbounded,"Arial Black",sans-serif';
+function layout(g,text,sig){
+ const W=800,MIN=1350,TOP=HEAD+PIC_H+96;
+ g.font=SIGN;const sl=sig?wrap(g,sig,W):[],sh=sl.length?sl.length*96+20:0;
+ let o;
+ for(const size of [60,52,46,42,38,35,33,38]){ // když nestačí ani 33 px, radši 38 px a delší pohlednice
+  g.font=`600 ${size}px ${BODY}`;
+  const lines=wrap(g,text,W),lh=size*1.5,h=lines.reduce((a,l)=>a+(l.t?lh:lh*.5),0);
+  o={size,lines,lh,sl,font:g.font,need:TOP+h+sh+100};
+  if(o.need<=MIN)break;
+ }
+ o.H=Math.ceil(Math.max(MIN,o.need));o.top=TOP+(o.H-o.need)*.35;return o;
+}
+const spin=(g,x,y,deg,f)=>{g.save();g.translate(x,y);g.rotate(deg*Math.PI/180);f();g.restore()};
+function put(g,l,y,o,mid){
+ const n=l.t.split(' ').length-1,sp=g.measureText(' ').width+8;let x=mid?540-g.measureText(l.t).width/2-n*4:110;
+ for(const t of l.t.split(' ')){
+  const w=g.measureText(t).width,m=mark(t);
+  if(m===0||m===1||m===3){g.fillStyle=['#d4ff1a','#2b1fff',,'#000'][m];g.fillRect(x-5,y-o.size*.92,w+10,o.size*1.22)}
+  if(m===2){g.fillStyle='#ff1f3d';g.fillRect(x,y+o.size*.16,w,o.size*.1)}
+  g.fillStyle=['#000','#fff','#d4001f','#fff'][m]||'#000';g.fillText(t,x,y);x+=w+sp;
+ }
+}
+async function makeCard(){
+ dropCard();
+ const me=run,text=cardText(),sig=S.a.sig.trim();
+ $('mk').disabled=true;$('msg').textContent='Kreslím pohlednici…';
+ try{
+  const all=text+sig+'ěščřžýáíéůúťďň';
+  await Promise.race([Promise.all([document.fonts.load('600 44px Archivo',all),document.fonts.load('900 90px Unbounded','VESELÉ VÁNOCE'),document.fonts.load(SIGN,all)]).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
+  const im=new Image();
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PIC[S.a.xmas]().replace('viewBox="0 0 480 160"','xmlns="http://www.w3.org/2000/svg" width="1080" height="472" viewBox="0 -30 480 210"'));
+  await im.decode();
+  if(me!==run)return;
+  const c=document.createElement('canvas');let g=c.getContext('2d');
+  const o=layout(g,text,sig);
+  if(o.H>8000){$('mk').disabled=false;$('msg').textContent='Na pohlednici je text moc dlouhý. Zkus ho zkrátit.';return}
+  c.width=1080;c.height=o.H;
+  g.textBaseline='alphabetic';g.fillStyle='#d4ff1a';g.fillRect(0,0,1080,o.H);
+  g.fillStyle='#b3dd00';
+  for(let i=0,y=40;y<o.H+80;i++,y+=92)spin(g,-60+i*137%260,y,i%2?-7:5,()=>{g.font=`900 ${50+i*17%40}px ${WIDE}`;g.fillText(WALL[i%WALL.length]+'  '+WALL[(i+3)%WALL.length],0,0)});
+  const tile=(t,x,y,deg,bg,fg)=>spin(g,x,y,deg,()=>{g.font=`900 88px ${WIDE}`;const k=Math.min(1,470/g.measureText(t).width);g.font=`900 ${88*k}px ${WIDE}`;g.textAlign='center';g.fillStyle='#000';g.fillRect(-242,-62,500,136);g.fillStyle=bg;g.fillRect(-250,-70,500,136);g.lineWidth=6;g.strokeStyle='#000';g.strokeRect(-250,-70,500,136);g.fillStyle=fg;g.fillText(t,0,30*k);g.textAlign='left'});
+  tile('VESELÉ',284,106,-3.5,'#fff','#000');tile('VÁNOCE',790,126,2.6,'#ff1f3d','#000');
+  const py=HEAD+PIC_H+34,ph=o.H-py-52;
+  g.fillStyle='#ff1f3d';g.fillRect(70,py+16,976,ph);g.fillStyle='#fff';g.fillRect(54,py,976,ph);g.lineWidth=8;g.strokeStyle='#000';g.strokeRect(54,py,976,ph);
+  spin(g,540,HEAD+PIC_H/2,-1.3,()=>{g.fillStyle='#000';g.fillRect(-484,-PIC_H/2+16,1000,PIC_H);g.drawImage(im,-500,-PIC_H/2,1000,PIC_H);g.strokeRect(-500,-PIC_H/2,1000,PIC_H)});
+  const pins=[[96,HEAD+40],[1000,py+60],[64,o.H-150],[1016,o.H-70]];
+  g.strokeStyle='#ff1f3d';g.lineWidth=5;g.beginPath();g.moveTo(...pins[0]);g.lineTo(62,py+90);g.lineTo(...pins[2]);g.moveTo(960,HEAD+PIC_H-50);g.lineTo(...pins[1]);g.lineTo(...pins[3]);g.stroke();
+  for(const [x,y] of [...pins,[62,py+90],[960,HEAD+PIC_H-50]]){g.beginPath();g.arc(x,y,13,0,7);g.fillStyle='#000';g.fill();g.beginPath();g.arc(x-3,y-3,8,0,7);g.fillStyle='#ff1f3d';g.fill()}
+  const mid=S.a.tone==='vers';let y=o.top;g.font=o.font;
+  for(const l of o.lines){if(l.t)put(g,l,y+o.size,o,mid);y+=l.t?o.lh:o.lh*.5}
+  y+=20;g.font=SIGN;g.textAlign='right';
+  for(const l of o.sl){spin(g,965,y+72,-2,()=>{g.fillStyle='#d4001f';g.fillText(l.t,0,0)});y+=96}
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(me!==run)return;
+  if(!b)throw Error('png');
+  card=b;$('pcimg').src=c.toDataURL('image/png');
+  $('pc').hidden=false;$('mk').disabled=false;$('msg').textContent='Pohlednice je hotová.';showSave();
+  $('pc').scrollIntoView({block:'nearest'});
+ }catch(e){if(me===run){$('mk').disabled=false;$('msg').textContent='Pohlednici se nepovedlo vytvořit. Zkus to prosím znovu.'}}
+}
+
+function render(focus){
+ dropCard();
+ const end=S.i>=Q.length;
+ $('quiz').hidden=end;$('res').hidden=$('pic').hidden=!end;
+ tree();
+ if(end){
+  S.text??=compose(S.a,S.alt);
+  $('pic').innerHTML=PIC[S.a.xmas]();
+  $('text').textContent='';S.text.split(/(\s+)/).forEach(t=>{const m=mark(t);if(m<0)$('text').append(t);else{const e=document.createElement('span');e.className='m'+m;e.textContent=t;$('text').append(e)}});cut($('done'),'Přání je hotové',3);$('sign').textContent=S.a.sig;$('sign').hidden=!S.a.sig;links();
+  $('tones').innerHTML=btn(TONES,v=>v===S.a.tone);
+  if(focus){$('done').focus({preventScroll:true});$('card').scrollIntoView({block:'nearest'})}
+  return;
+ }
+ const q=Q[S.i],b=$('body'),next=t=>`<button type="button" class="go" id="next">${t}</button>`;
+ $('count').innerHTML=`<b>Otázka ${S.i+1} ze ${Q.length}</b><i aria-hidden="true">${REM[S.i]}</i>`;cut($('q'),q.q,S.i);
+ let nav='';
+ if(q.k==='hi'){
+  b.innerHTML=`<label for="hi">Oslovení</label><input id="hi" maxlength="60" autocomplete="off"><div class="row" id="sug">${HI[S.a.who].map(([t],i)=>`<button type="button" data-s="${i}">${t}</button>`).join('')}</div><p class="lab" style="margin-top:20px">Jak píšeš?</p><div class="row" id="forms">${btn(FORMS,v=>v===S.a.form)}</div>`;
+  $('hi').value=S.a.hi;$('hi').placeholder='Třeba '+HI[S.a.who][0][0];nav=next('Další');
+ }else if(q.k==='sig'){
+  b.innerHTML='<label for="sig">Podpis</label><input id="sig" maxlength="60" autocomplete="off" placeholder="Třeba Tvoje Anička"><p class="hint">Můžeš ho nechat prázdný a podepsat se ručně.</p>';
+  $('sig').value=S.a.sig;nav=next('Složit přání');
+ }else{
+  b.innerHTML=(q.multi?'<p>Vyber jednu nebo dvě věci.</p>':'')+`<div class="opts">${btn(q.o,v=>q.multi?S.a[q.k].includes(v):S.a[q.k]===v)}</div>`;
+  if(q.multi)nav=next('Další');
+ }
+ $('nav').innerHTML=nav+(S.i?'<button type="button" class="quiet" id="prev">Zpět</button>':'');
+ if(q.multi)$('next').disabled=!S.a.wish.length;
+ if(focus)$('q').focus({preventScroll:true});
+}
+const step=d=>{S.i+=d;S.text=null;render(true)};
+
+$('quiz').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const q=Q[S.i],a=S.a;
+ if(t.id==='prev')return step(-1);
+ if(t.id==='next')return step(1);
+ if(t.dataset.s){const [x,f]=HI[a.who][t.dataset.s];a.hi=x;a.form=f;render();$('sug').children[t.dataset.s].focus();return}
+ const v=t.dataset.v;
+ if(q.k==='hi'){a.form=v;render();$('forms').querySelector(`[data-v="${v}"]`).focus();return}
+ if(q.multi){
+  a.wish=a.wish.includes(v)?a.wish.filter(x=>x!==v):[...a.wish,v].slice(-2);
+  render();$('body').querySelector(`[data-v="${v}"]`).focus();return}
+ if(q.k==='who'&&a.who!==v){a.hi='';a.form=HI[v][0][1]}
+ a[q.k]=v;step(1);
+});
+$('quiz').addEventListener('input',e=>{if(e.target.id)S.a[e.target.id]=e.target.value});
+$('quiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.isComposing){e.preventDefault();step(1)}});
+$('text').addEventListener('input',()=>{S.text=$('text').innerText;dropCard();links()});
+$('text').addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+$('tones').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.a.tone=t.dataset.v;S.text=null;render();$('tones').querySelector(`[data-v="${S.a.tone}"]`).focus()});
+$('alt').onclick=()=>{S.alt=1-S.alt;S.text=null;render()};
+$('back').onclick=()=>{S.i=0;S.text=null;render(true)};
+$('again').onclick=()=>{S=fresh();render(true)};
+$('copy').onclick=async()=>{
+ const t=$('text').innerText.trim()+(S.a.sig?'\n\n'+S.a.sig:'');
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Zkopírováno. Teď ho stačí vložit do zprávy.'}
+ catch{const r=document.createRange();r.selectNodeContents($('text'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('msg').textContent='Kopírování se nepovedlo. Text je označený, zkopíruj ho ručně.'}
+};
+
+$('mk').onclick=makeCard;
+$('share').onclick=()=>{links();const o=$('sh').hidden;$('sh').hidden=!o;$('share').setAttribute('aria-expanded',o);if(o)$('sh').scrollIntoView({block:'nearest'})};
+$('save').onclick=async()=>{
+ if(!card||!dl)return;
+ try{await dl.save({filename:'vanocni-prani.png',data:card});$('pcmsg').textContent='Hotovo, obrázek je předaný k uložení.'}
+ catch(e){
+  if(e?.code==='declined')$('pcmsg').textContent='Uložení se nedokončilo. Můžeš to zkusit znovu.';
+  else if(e?.code==='rate_limited')$('pcmsg').textContent='Chvilku počkej a zkus to znovu.';
+  else{$('save').hidden=true;$('pcmsg').textContent='Tady ukládání nefunguje. '+BYHAND}
+ }
+};
+(async()=>{try{dl=await window.claude?.use?.('downloads')||null}catch{}
+ if(dl&&card)showSave()})();
+
+$('wall').innerHTML=Array.from({length:34},(_,i)=>`<span style="left:${i*37%96-12}%;top:${i*3.1}%;font:${i%3?'900 '+(26+i*23%64)+'px var(--wide)':'400 '+(44+i*13%50)+'px var(--hand)'};transform:rotate(${i*29%34-17}deg)">${WALL[i%WALL.length]}</span>`).join('');
+$('tick').firstChild.textContent=(WALL.join(' → ')+' → ').repeat(4);
+addEventListener('pointermove',e=>{for(const p of document.querySelectorAll('.pup')){const b=p.parentNode.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2,l=Math.hypot(x,y)||1,k=Math.min(1,l/60);p.setAttribute('transform',`translate(${(x/l*11*k).toFixed(1)} ${(y/l*5*k).toFixed(1)})`)}},{passive:true});
+$('fir').innerHTML=[[395,150,130],[310,122,120],[225,92,105],[150,62,95]].map(([y,w,h])=>{
+ const l=200-w,r=200+w,t=y-h;
+ return `<path d="M200 ${t}Q${200+w*.4} ${y-h*.35} ${r} ${y}Q${200+w*.5} ${y+16} 200 ${y+12}T${l} ${y}Q${200-w*.4} ${y-h*.35} 200 ${t}z" fill="#0a7a45"/><path d="M200 ${t}Q${200+w*.4} ${y-h*.35} ${r} ${y}Q${200+w*.5} ${y+16} 215 ${y+12}Q${200+w*.35} ${y-h*.3} 200 ${t}z" fill="#00522f"/><path d="M${l} ${y}Q${200-w*.5} ${y-h*.32} ${200-w*.3} ${y-h*.46}Q${200-w*.42} ${y-h*.1} ${200-w*.55} ${y-4}Q${200-w*.75} ${y-8} ${l} ${y}z" fill="#fff"/>`}).join('');
+$('flakes').innerHTML=Array.from({length:46},(_,i)=>`<circle class="fl" style="animation-delay:${-(i*1.7%9)}s;animation-duration:${8+i%5}s" cx="${-420+i*211%1500}" cy="${i*67%370-30}" r="${1.8+i%3}"/>`).join('');
+
+{const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let x=new Date(n.getFullYear(),11,24);if(x<d0)x=new Date(n.getFullYear()+1,11,24);
+const k=Math.round((x-d0)/864e5);
+$('today').textContent=`Dnes je: ${n.getDate()}. ${n.getMonth()+1}. ${n.getFullYear()}`;
+$('left').textContent=k?`Do Štědrého dne ${k>1&&k<5?'zbývají':'zbývá'} ${k} ${k===1?'den':k<5?'dny':'dní'}!`:'Dnes je Štědrý den!!!'}
+const start=d=>{if(d&&d.a)S=d;render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
