@@ -208,6 +208,8 @@ const PIC={
 // Pohlednice: obrázek + text na canvas, výstup PNG. Vše zůstává v prohlížeči.
 const BYHAND='Podrž na obrázku prst, nebo na něj klikni pravým tlačítkem, a ulož ho.';
 let dl=null,card=null,run=0;
+// Mimo Claude (třeba GitHub Pages) funguje běžné stahování i systémové sdílení telefonu
+const WEB=!window.claude?.use;
 const cardText=()=>$('text').innerText.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
 function dropCard(){run++;$('msg').textContent='Do textu můžeš kliknout a přepsat ho po svém.';card=null;$('pc').hidden=true;$('pcimg').removeAttribute('src');$('mk').disabled=false}
 // Sdílení: odkazy s předvyplněným textem; nic se neodešle, dokud na ně člověk neklikne
@@ -217,7 +219,7 @@ function links(){
  for(const k in L){$(k).hidden=long;$(k).href=L[k]}
  $('shmsg').textContent=long?'Text je na odkaz moc dlouhý. Zkopíruj ho tlačítkem Zkopírovat text.':'Otevře se zpráva s textem přání, příjemce vybereš tam. Pohlednici nejdřív ulož a pak ji ke zprávě přilož.';
 }
-function showSave(){$('save').hidden=!dl;$('pcmsg').textContent=dl?'':BYHAND}
+function showSave(){const ok=WEB||dl;$('save').hidden=!ok;$('pcmsg').textContent=ok?'':BYHAND}
 function wrap(g,text,w){
  const out=[];let k=0;
  for(const par of text.split('\n')){
@@ -358,9 +360,20 @@ $('copy').onclick=async()=>{
 };
 
 $('mk').onclick=makeCard;
-$('share').onclick=()=>{links();const o=$('sh').hidden;$('sh').hidden=!o;$('share').setAttribute('aria-expanded',o);if(o)$('sh').scrollIntoView({block:'nearest'})};
+const panel=()=>{links();const o=$('sh').hidden;$('sh').hidden=!o;$('share').setAttribute('aria-expanded',o);if(o)$('sh').scrollIntoView({block:'nearest'})};
+$('share').onclick=async()=>{
+ if(WEB&&navigator.share){
+  const t=cardText()+(S.a.sig.trim()?'\n\n'+S.a.sig.trim():''),d={title:'Veselé Vánoce!',text:t};
+  if(card){const f=new File([card],'vanocni-prani.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))d.files=[f]}
+  try{await navigator.share(d);$('msg').textContent=d.files?'Sdílení přání i s pohlednicí je dokončené.':'Sdílení přání je dokončené.';return}
+  catch(e){if(e?.name==='AbortError')return}
+ }
+ panel();
+};
 $('save').onclick=async()=>{
- if(!card||!dl)return;
+ if(!card)return;
+ if(WEB){const a=document.createElement('a');a.href=URL.createObjectURL(card);a.download='vanocni-prani.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e4);$('pcmsg').textContent='Obrázek se stahuje. Kdyby ne, '+BYHAND.toLowerCase();return}
+ if(!dl)return;
  try{await dl.save({filename:'vanocni-prani.png',data:card});$('pcmsg').textContent='Hotovo, obrázek je předaný k uložení.'}
  catch(e){
   if(e?.code==='declined')$('pcmsg').textContent='Uložení se nedokončilo. Můžeš to zkusit znovu.';
